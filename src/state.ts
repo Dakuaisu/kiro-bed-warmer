@@ -70,7 +70,8 @@ export function ensureToken(cfg: Config): string {
 function isDaemonPid(pid: number): boolean {
   try {
     const cmd = execFileSync("/bin/ps", ["-o", "command=", "-p", String(pid)], { encoding: "utf8" });
-    return cmd.includes("cli/main.ts") && cmd.includes(" start");
+    // main.ts when run from source, main.js from the published dist/ build.
+    return /cli\/main\.[jt]s\b/.test(cmd) && cmd.includes(" start");
   } catch {
     return false;
   }

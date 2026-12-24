@@ -1,6 +1,6 @@
 {
   "name": "kiro-bed-warmer",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Warm, shared kiro-cli ACP daemon exposed as an OpenAI-compatible endpoint for OpenCode",
   "license": "MIT",
   "repository": {

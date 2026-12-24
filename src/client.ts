@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { openSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import type { Config } from "./config.ts";
 import { ensureStateDirs, ensureToken, statePaths } from "./state.ts";
@@ -17,7 +18,7 @@ export type Health = z.infer<typeof Health>;
 
 // Same extension as this file: .ts when run from source, .js from the published dist/ build.
 const EXT = import.meta.url.endsWith(".ts") ? ".ts" : ".js";
-const MAIN = new URL(`./cli/main${EXT}`, import.meta.url).pathname;
+const MAIN = fileURLToPath(new URL(`./cli/main${EXT}`, import.meta.url));
 
 export async function call(
   cfg: Config,

@@ -3,6 +3,7 @@ import { existsSync, rmSync } from "node:fs";
 import { createServer, type Server, type Socket } from "node:net";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
+import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import type { McpServerSpec } from "../acp/process.ts";
 import { errorMessage, type Logger } from "../log.ts";
@@ -24,7 +25,7 @@ const CancelParams = z.object({ requestId: z.union([z.number(), z.string()]) });
 const NC = "/usr/bin/nc";
 // Same extension as this file: .ts when run from source, .js from the published dist/ build.
 const EXT = import.meta.url.endsWith(".ts") ? ".ts" : ".js";
-const RELAY = new URL(`./relay${EXT}`, import.meta.url).pathname;
+const RELAY = fileURLToPath(new URL(`./relay${EXT}`, import.meta.url));
 
 /**
  * Per-kiro-session MCP server. kiro-cli launches a stdio relay (`nc -U <socket>`) and this

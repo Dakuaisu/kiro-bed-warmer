@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { connect, createServer } from "node:net";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, before, describe, it } from "node:test";
 import { KiroProcess } from "../../src/acp/process.ts";
 import { ensureDaemon } from "../../src/client.ts";
@@ -293,6 +293,20 @@ describe("regressions (components)", () => {
       releaseLock(cfg);
     } finally {
       other.kill();
+    }
+  });
+
+  it("the lock of a daemon running from the published dist/ build is recognised", () => {
+    const cfg = cfgFor();
+    const main = join(cfg.stateDir, "dist/src/cli/main.js");
+    mkdirSync(dirname(main), { recursive: true });
+    writeFileSync(main, "setInterval(() => {}, 1000);\n");
+    const daemon = spawn(process.execPath, [main, "start"]);
+    try {
+      writeFileSync(statePaths(cfg).lockFile, String(daemon.pid));
+      assert.equal(readLockPid(cfg), daemon.pid);
+    } finally {
+      daemon.kill();
     }
   });
 

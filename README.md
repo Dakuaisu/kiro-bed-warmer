@@ -228,7 +228,7 @@ Every route needs `Authorization: Bearer <token>`.
 | `GET /v1/models` | Models offered by kiro-cli |
 | `POST /v1/warm` | Pre-warm a spare session for a directory |
 | `GET /health` | Liveness check |
-| `GET /metrics` | Spare hits, deltas, continuations, resets by reason, credits, context % |
+| `GET /metrics` | Spare hits, process starts, requests, deltas, continuations, retries, resets by reason, memory |
 
 ## How it works
 
@@ -284,7 +284,7 @@ Every route needs `Authorization: Bearer <token>`.
 
 ## Known limits
 
-- **Estimated token counts, no cost.** kiro-cli reports only context usage %, so the daemon derives `usage` from it: total = % × the model's context window (sent by the plugin), output ≈ streamed characters / 4. OpenCode's context meter therefore matches Kiro's. Cost stays $0: Kiro bills credits, not per-token prices. Credits are in the final SSE chunk (`kiro` field) and in `/metrics`.
+- **Estimated token counts, no cost.** kiro-cli reports only context usage %, so the daemon derives `usage` from it: total = % × the model's context window (sent by the plugin), output ≈ streamed characters / 4. OpenCode's context meter therefore matches Kiro's. Cost stays $0: Kiro bills credits, not per-token prices. Credits are in the final SSE chunk (`kiro` field).
 - **Unwarmed directories.** The first message in a directory the plugin hasn't pre-warmed pays one `session/new`, about 0.3 s.
 - **Session files.** kiro-cli keeps its own session files in `~/.kiro/sessions/`, as the existing provider does.
 - **No launchd agent.** The daemon starts on demand and exits when idle.

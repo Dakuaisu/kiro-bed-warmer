@@ -153,7 +153,7 @@ Any model kiro-cli offers can be added. Run `GET /v1/models` or `bin/kiro-bed-wa
 2. Set the provider's `options.apiKey` to the output of:
 
    ```sh
-   bin/kiro-bed-warmer token
+   cat "$(bin/kiro-bed-warmer token)"   # `token` prints the path of the token file
    ```
 
 Without the plugin's cwd header, the daemon reads `Working directory:` from OpenCode's system prompt instead.
